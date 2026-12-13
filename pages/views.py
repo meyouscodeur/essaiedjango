@@ -1,5 +1,12 @@
-from django.http import HttpResponse
 from django.shortcuts import render
+
+from produits.models import Produit
+
+
+def produit_detail_view(request, produit_id):
+    obj = Produit.objects.get(id=produit_id)
+    context = {"produit": obj}
+    return render(request, "produits/detail.html", context)
 
 
 # Create your views here.
