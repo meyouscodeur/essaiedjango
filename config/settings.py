@@ -40,6 +40,8 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "produits",
     "pages",
+    # libraries
+    "django_bootstrap5",
 ]
 
 MIDDLEWARE = [
