@@ -1,6 +1,18 @@
 from django.shortcuts import render
 
+from pages.forms import CreateProduitForm
 from produits.models import Produit
+
+
+def product_create_view(request):
+    form = CreateProduitForm(request.POST or None)
+    message = ""
+    if form.is_valid():
+        form.save()
+        message = "Produit créé avec succès !"
+        form = CreateProduitForm()
+    context = {"form": form, "message": message}
+    return render(request, "produits/create.html", context)
 
 
 def produit_detail_view(request, produit_id):
