@@ -22,9 +22,36 @@ class PureProductForm(forms.Form):
     )
     description = forms.CharField(
         label="Description",
-        widget=forms.Textarea,
+        widget=forms.Textarea(
+            attrs={
+                "rows": 5,
+                "cols": 50,
+                "placeholder": "Write your note...",
+                "class": "form-control",
+                "help_text": "Enter a description for the product.",
+            }
+        ),
         required=False,
-        initial="Description du produit",
     )
     prix = forms.DecimalField(label="Prix", max_digits=10, decimal_places=2)
     actif = forms.BooleanField(label="Actif", required=False)
+
+    def clean_nom(self):
+        nom = self.cleaned_data.get("nom")
+        if len(nom) < 5:
+            raise forms.ValidationError("Le nom doit contenir au moins 5 caractères.")
+        return nom
+
+    def clean_description(self):
+        description = self.cleaned_data.get("description")
+        if description and len(description) < 10:
+            raise forms.ValidationError(
+                "La description doit contenir au moins 10 caractères."
+            )
+        return description
+
+    def clean_prix(self):
+        prix = self.cleaned_data.get("prix")
+        if prix is not None and prix <= 0:
+            raise forms.ValidationError("Le prix doit être supérieur à zéro.")
+        return prix

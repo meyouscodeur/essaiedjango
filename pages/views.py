@@ -36,8 +36,9 @@ from produits.models import Produit
 
 def product_create_view(request):
     message = ""
+    data_initial = {"nom": "John", "description": "Doe", "prix": 6000, "actif": False}
     if request.method == "POST":
-        form = PureProductForm(request.POST or None)
+        form = PureProductForm(request.POST or None, initial=data_initial)
         if form.is_valid():
             nom = form.cleaned_data["nom"]
             description = form.cleaned_data["description"]
