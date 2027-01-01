@@ -1,17 +1,33 @@
 from django.shortcuts import render
 
-from pages.forms import CreateProduitForm
+# from pages.forms import CreateProduitForm
 from produits.models import Produit
+
+# def product_create_view(request):
+#     form = CreateProduitForm(request.POST or None)
+#     message = ""
+#     if form.is_valid():
+#         form.save()
+#         message = "Produit créé avec succès !"
+#         form = CreateProduitForm()
+#     context = {"form": form, "message": message}
+#     return render(request, "produits/create.html", context)
 
 
 def product_create_view(request):
-    form = CreateProduitForm(request.POST or None)
     message = ""
-    if form.is_valid():
-        form.save()
+    if request.method == "POST":
+        nom = request.POST.get("nom")
+        description = request.POST.get("description")
+        prix = request.POST.get("prix")
+        actif = request.POST.get("actif") == "on"
+
+        # produit = Produit(nom=nom, description=description, prix=prix, actif=actif)
+        # produit.save()
+        Produit.objects.create(nom=nom, description=description, prix=prix, actif=actif)
         message = "Produit créé avec succès !"
-        form = CreateProduitForm()
-    context = {"form": form, "message": message}
+
+    context = {"message": message}
     return render(request, "produits/create.html", context)
 
 
