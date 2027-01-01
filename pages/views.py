@@ -11,8 +11,9 @@ def produit_detail_view(request, produit_id):
 
 # Create your views here.
 def home_view(request, *args, **kwargs):
+    object_list = Produit.objects.all()
     print(request.user)
-    return render(request, "home.html", {})
+    return render(request, "home.html", {"object_list": object_list})
 
 
 def contact_view(request, *args, **kwargs):
