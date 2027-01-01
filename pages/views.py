@@ -1,5 +1,7 @@
 from django.shortcuts import render
 
+from pages.forms import PureProductForm
+
 # from pages.forms import CreateProduitForm
 from produits.models import Produit
 
@@ -14,20 +16,43 @@ from produits.models import Produit
 #     return render(request, "produits/create.html", context)
 
 
+# def product_create_view(request):
+#     message = ""
+#     if request.method == "POST":
+#         nom = request.POST.get("nom")
+#         description = request.POST.get("description")
+#         prix = request.POST.get("prix")
+#         actif = request.POST.get("actif") == "on"
+
+#         # produit = Produit(nom=nom, description=description, prix=prix, actif=actif)
+#         # produit.save()
+
+#         Produit.objects.create(nom=nom, description=description, prix=prix, actif=actif)
+#         message = "Produit créé avec succès !"
+
+#     context = {"message": message}
+#     return render(request, "produits/create.html", context)
+
+
 def product_create_view(request):
     message = ""
     if request.method == "POST":
-        nom = request.POST.get("nom")
-        description = request.POST.get("description")
-        prix = request.POST.get("prix")
-        actif = request.POST.get("actif") == "on"
+        form = PureProductForm(request.POST or None)
+        if form.is_valid():
+            nom = form.cleaned_data["nom"]
+            description = form.cleaned_data["description"]
+            prix = form.cleaned_data["prix"]
+            actif = form.cleaned_data["actif"]
 
-        # produit = Produit(nom=nom, description=description, prix=prix, actif=actif)
-        # produit.save()
-        Produit.objects.create(nom=nom, description=description, prix=prix, actif=actif)
-        message = "Produit créé avec succès !"
+            Produit.objects.create(
+                nom=nom, description=description, prix=prix, actif=actif
+            )
+            message = "Produit créé avec succès !"
+            form = PureProductForm()  # Reset the form after successful submission
+    else:
+        form = PureProductForm()
 
-    context = {"message": message}
+    context = {"form": form, "message": message}
     return render(request, "produits/create.html", context)
 
 

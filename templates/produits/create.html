@@ -9,7 +9,7 @@
 	<button type="submit">Créer</button>
 </form> {% endcomment %}
 <br /><br />
-<form action="" method="post">
+{% comment %} <form action="" method="post">
 	{% csrf_token %} 
 	<div>
 		<label for="nom">Nom</label>
@@ -34,6 +34,11 @@
 		<label for="actif">Actif</label>
 	</div>
 
+	<button type="submit">Créer</button>
+</form> {% endcomment %}
+
+<form method="POST">
+	{% csrf_token %} {{ form.as_p }}
 	<button type="submit">Créer</button>
 </form>
 
